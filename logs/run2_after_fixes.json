@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "runner_version": "1.0.0",
+    "started_at": "2026-04-09T10:12:21.176058+00:00",
+    "completed_at": "2026-04-09T10:12:27.009021+00:00",
+    "elapsed_seconds": 5.8,
+    "python_version": "3.12.3",
+    "fixes_applied": true,
+    "work_dir": "/tmp/pf-onboarding-run2"
+  },
+  "summary": {
+    "total_steps": 16,
+    "steps_passed": 15,
+    "steps_failed": 1,
+    "friction_points": 1,
+    "conformance_grade": "B",
+    "conformance_score": 0.874,
+    "quickstart_verdict": {
+      "trust_score": 0.65,
+      "trust_grade": "C",
+      "trust_verdict": "TRUST_WITH_CAUTION"
+    }
+  },
+  "friction_points": [
+    {
+      "id": "FP-001",
+      "stage": "proof",
+      "summary": "Evolution report shows n_new_resolved=-3424 because baseline proof surface has more signals than the current run. Conformance testkit rejects this as FAIL.",
+      "file_ref": "pf-lifecycle-pipeline/proof_pipeline.py \u2192 evolution report computation",
+      "json_path": "$.resolution_growth.n_new_resolved",
+      "error_text": "n_new_resolved (-3424) cannot be negative",
+      "fix_applied": "Provide a self-consistent example set where baseline proof matches the signal count. Or: clamp n_new_resolved to max(0, delta) with a WARNING when baseline > current.",
+      "fix_type": "example_data_consistency"
+    }
+  ],
+  "steps": [
+    {
+      "stage": "discovery",
+      "description": "Registry server health check",
+      "command": "python3 -c \"import urllib.request; print(urllib.request.urlopen('http://localhost:18091/health').read().decode())\"",
+      "exit_code": 0,
+      "success": true,
+      "elapsed_ms": 74,
+      "stdout_snippet": "{\n  \"status\": \"ok\",\n  \"registry_version\": \"1.0.0\",\n  \"protocol_version\": \"1.0.0\",\n  \"total_registered\": 5,\n  \"uptime_check\": \"2026-04-09T10:12:23.269721+00:00\"\n}\n",
+      "stderr_snippet": ""
+    },
+    {
+      "stage": "discovery",
+      "description": "Query producers BEFORE registration",
+      "command": "python3 /tmp/pf-onboarding-run2/pf-discovery-protocol/discover_producers.py --registry http://localhost:18091 --json",
+      "exit_code": 0,
+      "success": true,
+      "elapsed_ms": 143,
+      "stdout_snippet": "{\n  \"query\": {\n    \"sort_by\": \"reputation_score\",\n    \"sort_order\": \"desc\",\n    \"limit\": 50\n  },\n  \"total_matching\": 5,\n  \"returned\": 5,\n  \"producers\": [\n    {\n      \"producer_id\": \"epsilon-macro\",\n      \"display_name\": \"Epsilon Macro\",\n      \"description\": \"Top-tier macro producer covering both crypto and equity. Full protocol stack. High accuracy with comprehensive routing policy and forward testing.\",\n      \"endpoint_url\": \"https://api.epsilon-macro.example.com\",\n      \"repository_url\": \"https://github.com/example/epsilon-macro\",\n      \"capabilities\": [\n        \"crypto_signals\",\n        \"equity_signals\",\n        \"regime_detection\",\n        \"routing_policy\",\n        \"weak_symbol_policy\",\n        \"proof_surface\",\n        \"forward_testing\",\n        \"multi_symbol\"\n      ],\n      \"symbol_coverage\": {\n        \"symbols\": [\n          \"BTC\",\n          \"ETH\",\n          \"SOL\",\n          \"LINK\",\n          \"NVDA\",\n          \"AMD\",\n          \"AVGO\"\n        ],\n        \"symbol_count\": 7,\n        \"total_signals_emitted\": 8500,\n        \"total_signals_resolved\": 7200\n      },\n      \"reputation_summary\": {\n        \"score\": 0.82,\n        \"grade\": \"A\",\n        \"accuracy\": 0.625,\n        \"calibration\": 0.91,\n        \"n_resolved\": 7200,\n        \"last_resolved_at\": \"2026-03-29T20:30:00+00:00\"\n      },\n      \"proof_summary\": {\n        \"proof_surface_url\": \"https://raw.githubusercontent.com/example/epsilon-macro/main/proof_surface.json\",\n        \"freshness_grade\": \"LIVE\",\n        \"drift_status\": \"STABLE\",\n        \"last_update_at\": \"2026-03-29T20:45:00+00:00\"\n      },\n      \"supported_protocols\": {\n        \"signal_schema\": \"1.0.0\",\n        \"resolution_protocol\": \"1.0.0\",\n        \"routing_protocol\": \"1.0.0\",\n        \"aggregation_protocol\": \"1.0.0\",\n        \"proof_protocol\": \"1.0.0\",\n        \"lifecycle_pipeline\": \"1.0.0\",\n        \"consumer_audit\": \"1.0.0\",\n        \"discovery_protocol\": \"1.0.0\"\n      },\n      \"liveness\": {\n        \"heartbeat_interval_seconds\": 900,\n        \"liveness_grade\": \"U",
+      "stderr_snippet": ""
+    },
+    {
+      "stage": "discovery",
+      "description": "Register producer: producer_alpha",
+      "command": "python3 /tmp/pf-onboarding-run2/pf-discovery-protocol/register_producer.py --config /tmp/pf-onboarding-run2/pf-discovery-protocol/example_discovery/producer_alpha.json --registry http://localhost:18091",
+      "exit_code": 0,
+      "success": true,
+      "elapsed_ms": 139,
+      "stdout_snippet": "Registered 'alpha-signals' successfully\n",
+      "stderr_snippet": ""
+    },
+    {
+      "stage": "discovery",
+      "description": "Register producer: producer_beta",
+      "command": "python3 /tmp/pf-onboarding-run2/pf-discovery-protocol/register_producer.py --config /tmp/pf-onboarding-run2/pf-discovery-protocol/example_discovery/producer_beta.json --registry http://localhost:18091",
+      "exit_code": 0,
+      "success": true,
+      "elapsed_ms": 135,
+      "stdout_snippet": "Registered 'beta-analytics' successfully\n",
+      "stderr_snippet": ""
+    },
+    {
+      "stage": "discovery",
+      "description": "Register producer: producer_delta",
+      "command": "python3 /tmp/pf-onboarding-run2/pf-discovery-protocol/register_producer.py --config /tmp/pf-onboarding-run2/pf-discovery-protocol/example_discovery/producer_delta.json --registry http://localhost:18091",
+      "exit_code": 0,
+      "success": true,
+      "elapsed_ms": 138,
+      "stdout_snippet": "Registered 'delta-fx' successfully\n",
+      "stderr_snippet": ""
+    },
+    {
+      "stage": "discovery",
+      "description": "Register producer: producer_epsilon",
+      "command": "python3 /tmp/pf-onboarding-run2/pf-discovery-protocol/register_producer.py --config /tmp/pf-onboarding-run2/pf-discovery-protocol/example_discovery/producer_epsilon.json --registry http://localhost:18091",
+      "exit_code": 0,
+      "success": true,
+      "elapsed_ms": 133,
+      "stdout_snippet": "Registered 'epsilon-macro' successfully\n",
+      "stderr_snippet": ""
+    },
+    {
+      "stage": "discovery",
+      "description": "Register producer: producer_gamma",
+      "command": "python3 /tmp/pf-onboarding-run2/pf-discovery-protocol/register_producer.py --config /tmp/pf-onboarding-run2/pf-discovery-protocol/example_discovery/producer_gamma.json --registry http://localhost:18091",
+      "exit_code": 0,
+      "success": true,
+      "elapsed_ms": 135,
+      "stdout_snippet": "Registered 'gamma-quant' successfully\n",
+      "stderr_snippet": ""
+    },
+    {
+      "stage": "discovery",
+      "description": "Query B+ crypto producers after registration",
+      "command": "python3 /tmp/pf-onboarding-run2/pf-discovery-protocol/discover_producers.py --registry http://localhost:18091 --min-grade B --capabilities crypto_signals --json",
+      "exit_code": 0,
+      "success": true,
+      "elapsed_ms": 133,
+      "stdout_snippet": "{\n  \"query\": {\n    \"filters\": {\n      \"min_reputation_grade\": \"B\",\n      \"capability_tags\": [\n        \"crypto_signals\"\n      ]\n    },\n    \"sort_by\": \"reputation_score\",\n    \"sort_order\": \"desc\",\n    \"limit\": 50\n  },\n  \"total_matching\": 2,\n  \"returned\": 2,\n  \"producers\": [\n    {\n      \"producer_id\": \"epsilon-macro\",\n      \"display_name\": \"Epsilon Macro\",\n      \"description\": \"Top-tier macro producer covering both crypto and equity. Full protocol stack. High accuracy with comprehensive routing policy and forward testing.\",\n      \"endpoint_url\": \"https://api.epsilon-macro.example.com\",\n      \"repository_url\": \"https://github.com/example/epsilon-macro\",\n      \"capabilities\": [\n        \"crypto_signals\",\n        \"equity_signals\",\n        \"regime_detection\",\n        \"routing_policy\",\n        \"weak_symbol_policy\",\n        \"proof_surface\",\n        \"forward_testing\",\n        \"multi_symbol\"\n      ],\n      \"symbol_coverage\": {\n        \"symbols\": [\n          \"BTC\",\n          \"ETH\",\n          \"SOL\",\n          \"LINK\",\n          \"NVDA\",\n          \"AMD\",\n          \"AVGO\"\n        ],\n        \"symbol_count\": 7,\n        \"total_signals_emitted\": 8500,\n        \"total_signals_resolved\": 7200\n      },\n      \"reputation_summary\": {\n        \"score\": 0.82,\n        \"grade\": \"A\",\n        \"accuracy\": 0.625,\n        \"calibration\": 0.91,\n        \"n_resolved\": 7200,\n        \"last_resolved_at\": \"2026-03-29T20:30:00+00:00\"\n      },\n      \"supported_protocols\": {\n        \"signal_schema\": \"1.0.0\",\n        \"resolution_protocol\": \"1.0.0\",\n        \"routing_protocol\": \"1.0.0\",\n        \"aggregation_protocol\": \"1.0.0\",\n        \"proof_protocol\": \"1.0.0\",\n        \"lifecycle_pipeline\": \"1.0.0\",\n        \"consumer_audit\": \"1.0.0\",\n        \"discovery_protocol\": \"1.0.0\"\n      },\n      \"liveness\": {\n        \"heartbeat_interval_seconds\": 900,\n        \"last_heartbeat_at\": \"2026-04-09T10:12:23.951747+00:00\",\n        \"liveness_grade\": \"ALIVE\",\n        \"consecutive_misses\": 0\n      },\n      \"registration\": {\n        \"regi",
+      "stderr_snippet": ""
+    },
+    {
+      "stage": "validate",
+      "description": "Schema validation on signals.json (array input)",
+      "command": "python3 /tmp/pf-onboarding-run2/pf-signal-schema/validate_signal.py /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/signals.json",
+      "exit_code": 0,
+      "success": true,
+      "elapsed_ms": 114,
+      "stdout_snippet": "============================================================\nPost Fiat Signal Schema \u2014 Conformance Report\n============================================================\n  Generated: 2026-04-09T10:12:24.331878+00:00\n  Schema:    producer_signal_schema.json v1.0.0\n\n  Total signals:  16\n  Passed:         16\n  Failed:         0\n  Pass rate:      100.0%\n\n  Conformance level distribution:\n    MINIMAL       0  \n    STANDARD     16  ################\n    FULL          0  \n\n------------------------------------------------------------\nPer-signal results:\n------------------------------------------------------------\n  [PASS] signals.json[0]\n         Conformance: STANDARD\n         Conformance warnings (1):\n           - action: Regime decision is NO_TRADE but signal action is EXECUTE. This may be intentional (symbol-specific override) but consumers may flag it.\n  [PASS] signals.json[1]\n         Conformance: STANDARD\n         Conformance warnings (1):\n           - action: Regime decision is NO_TRADE but signal action is EXECUTE. This may be intentional (symbol-specific override) but consumers may flag it.\n  [PASS] signals.json[2]\n         Conformance: STANDARD\n  [PASS] signals.json[3]\n         Conformance: STANDARD\n         Conformance warnings (1):\n           - action: Regime decision is NO_TRADE but signal action is EXECUTE. This may be intentional (symbol-specific override) but consumers may flag it.\n  [PASS] signals.json[4]\n         Conformance: STANDARD\n         Conformance warnings (1):\n           - action: Regime decision is NO_TRADE but signal action is EXECUTE. This may be intentional (symbol-specific override) but consumers may flag it.\n  [PASS] signals.json[5]\n         Conformance: STANDARD\n         Conformance warnings (1):\n           - action: Regime decision is NO_TRADE but signal action is EXECUTE. This may be intentional (symbol-specific override) but consumers may flag it.\n  [PASS] signals.json[6]\n         Conformance: STANDARD\n  [PASS] signals.json[7]\n         Confo",
+      "stderr_snippet": ""
+    },
+    {
+      "stage": "replay",
+      "description": "Resolve signals against price data",
+      "command": "python3 /tmp/pf-onboarding-run2/pf-resolution-protocol/resolve_signals.py /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/signals.json /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/prices.csv --json -o /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/resolution_report.json",
+      "exit_code": 0,
+      "success": true,
+      "elapsed_ms": 109,
+      "stdout_snippet": "Report written to /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/resolution_report.json\n\n========================================================\nPost Fiat Signal Resolution Report\n========================================================\n  Producer:     pfs-signals\n  Protocol:     v1.0.0\n  Date range:   {'start': '2026-03-25', 'end': '2026-03-25'}\n\n  Signals:      16 total, 16 resolved (100.0%)\n\n  --- Brier Decomposition ---\n  Brier score:  0.2900\n  Reliability:  0.105767\n  Resolution:   0.004167\n  Uncertainty:  0.187500\n  Accuracy:     75.0% [54.5%, 88.2%]\n\n  --- Karma ---\n  Cumulative:   +3.4400\n  Mean/signal:  +0.215000\n  Predicted:    -0.056300\n  CW accuracy:  0.7478 (delta: -0.0022)\n\n  --- Reputation ---\n  Score:        0.6665\n  Grade:        B\n    calibration_quality            0.577 (w=0.20)\n    binary_accuracy                1.000 (w=0.15)\n    confidence_weighted_accuracy   1.000 (w=0.20)\n    abstention_discipline          0.000 (w=0.10)\n    confidence_sharpness           0.012 (w=0.10)\n    karma_validation               0.500 (w=0.10)\n    calibration_monotonicity       1.000 (w=0.15)\n\n  --- Per Symbol ---\n    BTC     n=   4  acc=75.0%  karma=+0.2050\n    ETH     n=   4  acc=75.0%  karma=+0.2250\n    LINK    n=   4  acc=75.0%  karma=+0.2050\n    SOL     n=   4  acc=75.0%  karma=+0.2250\n\n",
+      "stderr_snippet": ""
+    },
+    {
+      "stage": "audit",
+      "description": "Full consumer audit",
+      "command": "python3 /tmp/pf-onboarding-run2/pf-consumer-audit/audit_producer.py --proof /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/proof_surface.json --signals /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/signals.json --routing /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/routing_policy.json --json -o /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/audit_report.json",
+      "exit_code": 0,
+      "success": true,
+      "elapsed_ms": 119,
+      "stdout_snippet": "{\n  \"meta\": {\n    \"audit_version\": \"1.0.0\",\n    \"generated_at\": \"2026-04-09T10:12:24.506090+00:00\",\n    \"producer_id\": \"post-fiat-signals\",\n    \"auditor\": \"anonymous\",\n    \"artifacts_provided\": {\n      \"signal_log\": true,\n      \"proof_surface\": true,\n      \"routing_config\": true,\n      \"reputation_registry\": false\n    },\n    \"companion_versions\": {\n      \"signal_schema\": \"1.0.0\",\n      \"resolution_protocol\": \"1.0.0\",\n      \"routing_protocol\": \"1.0.0\",\n      \"aggregation_protocol\": \"1.0.0\",\n      \"proof_protocol\": \"1.0.0\",\n      \"lifecycle_pipeline\": \"1.0.0\"\n    }\n  },\n  \"schema_compliance\": {\n    \"signal_schema\": {\n      \"status\": \"PASS\",\n      \"schema_version\": \"1.0.0\",\n      \"total_signals\": 16,\n      \"valid_signals\": 16,\n      \"invalid_signals\": 0,\n      \"conformance_distribution\": {\n        \"MINIMAL\": 0,\n        \"STANDARD\": 16,\n        \"FULL\": 0,\n        \"INCOMPLETE\": 0\n      },\n      \"common_errors\": [],\n      \"checks\": [\n        {\n          \"check_id\": \"SCHEMA_SIGNAL_VALIDATION\",\n          \"status\": \"PASS\",\n          \"description\": \"Validated 16 signals against signal schema.\",\n          \"detail\": \"16 valid, 0 invalid.\",\n          \"expected\": \"All valid\",\n          \"actual\": \"0 invalid\",\n          \"severity\": \"LOW\"\n        }\n      ]\n    },\n    \"proof_surface\": {\n      \"status\": \"FAIL\",\n      \"schema_version\": \"1.0.0\",\n      \"n_schema_errors\": 18,\n      \"schema_errors\": [\n        \"'protocol_version' is a required property\",\n        \"'target_accuracy' is a required property\",\n        \"'allowance' is a required property\",\n        \"'threshold' is a required property\",\n        \"'accuracy_declining' is not one of ['improving', 'degrading', 'none']\",\n        \"'timestamp' is a required property\",\n        \"'n_cumulative' is a required property\",\n        \"'accuracy' is a required property\",\n        \"'brier_score' is a required property\",\n        \"'timestamp' is a required property\"\n      ],\n      \"checks\": [\n        {\n          \"check_id\": \"SCHEMA_PROOF_VALIDATION\",\n   ",
+      "stderr_snippet": "Audit report written to /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/audit_report.json\n"
+    },
+    {
+      "stage": "proof",
+      "description": "Generate proof surface from signals + prices",
+      "command": "python3 /tmp/pf-onboarding-run2/pf-proof-protocol/maintain_proof.py /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/signals.json --price-csv /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/prices.csv --producer-id post-fiat-signals --json",
+      "exit_code": 0,
+      "success": true,
+      "elapsed_ms": 1151,
+      "stdout_snippet": "{\n  \"meta\": {\n    \"producer_id\": \"post-fiat-signals\",\n    \"wallet\": \"\",\n    \"generated_at\": \"2026-04-09T10:12:25.614809+00:00\",\n    \"protocol_version\": \"1.0.0\",\n    \"signal_schema_version\": \"1.0.0\",\n    \"resolution_protocol_version\": \"1.0.0\",\n    \"proof_surface_version\": \"1.0.0\"\n  },\n  \"freshness\": {\n    \"last_resolved_at\": \"2026-03-25T18:00:00Z\",\n    \"last_update_at\": \"2026-04-09T10:12:25.614809+00:00\",\n    \"staleness_threshold_hours\": 24,\n    \"freshness_grade\": \"EXPIRED\",\n    \"age_hours\": 352.21,\n    \"signals_since_last_update\": 0,\n    \"next_update_due\": \"2026-04-10T10:12:25.614809+00:00\"\n  },\n  \"snapshot\": {\n    \"snapshot_id\": \"20260409T101225Z\",\n    \"snapshot_version\": 1,\n    \"created_at\": \"2026-04-09T10:12:25.614809+00:00\",\n    \"parent_snapshot_id\": null,\n    \"n_resolved_total\": 16,\n    \"n_new_resolved\": 16,\n    \"n_unresolved_remaining\": 0\n  },\n  \"resolution_delta\": {\n    \"cycle_start\": \"2026-04-09T10:12:25.614809+00:00\",\n    \"cycle_end\": \"2026-04-09T10:12:25.614809+00:00\",\n    \"n_attempted\": 16,\n    \"n_resolved\": 16,\n    \"n_failed\": 0,\n    \"n_skipped\": 0,\n    \"resolution_rate\": 1.0,\n    \"accuracy_this_cycle\": {\n      \"point\": 0.75,\n      \"n\": 16\n    },\n    \"price_data_source\": \"csv_fallback\"\n  },\n  \"rolling_windows\": [\n    {\n      \"window_id\": \"7d\",\n      \"window_days\": 7,\n      \"start_date\": \"2026-04-02T10:12:25.614809+00:00\",\n      \"end_date\": \"2026-04-09T10:12:25.614809+00:00\",\n      \"n_signals\": 0,\n      \"n_resolved\": 0,\n      \"resolution_rate\": 0.0,\n      \"accuracy\": {\n        \"point\": 0.0,\n        \"lower\": 0.0,\n        \"upper\": 0.0,\n        \"n\": 0\n      },\n      \"brier_score\": 0.25,\n      \"reliability\": 0.0,\n      \"resolution\": 0.0,\n      \"calibration_slope\": 0.0,\n      \"per_symbol\": {}\n    },\n    {\n      \"window_id\": \"14d\",\n      \"window_days\": 14,\n      \"start_date\": \"2026-03-26T10:12:25.614809+00:00\",\n      \"end_date\": \"2026-04-09T10:12:25.614809+00:00\",\n      \"n_signals\": 0,\n      \"n_resolved\": 0,\n      \"resolution_rate\": 0.0,\n      \"accuracy\": {\n   ",
+      "stderr_snippet": ""
+    },
+    {
+      "stage": "proof",
+      "description": "Run lifecycle pipeline with evolution report",
+      "command": "python3 /tmp/pf-onboarding-run2/pf-lifecycle-pipeline/proof_pipeline.py /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/signals.json --price-csv /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/prices.csv --producer-id post-fiat-signals --baseline /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/proof_surface.json --evolution /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/lifecycle_report.json --json",
+      "exit_code": 0,
+      "success": true,
+      "elapsed_ms": 1147,
+      "stdout_snippet": "{\n  \"meta\": {\n    \"producer_id\": \"post-fiat-signals\",\n    \"wallet\": \"\",\n    \"generated_at\": \"2026-04-09T10:12:26.758831+00:00\",\n    \"protocol_version\": \"1.0.0\",\n    \"signal_schema_version\": \"1.0.0\",\n    \"resolution_protocol_version\": \"1.0.0\",\n    \"proof_surface_version\": \"1.0.0\",\n    \"lifecycle_version\": \"1.0.0\"\n  },\n  \"freshness\": {\n    \"last_resolved_at\": \"2026-03-25T18:00:00Z\",\n    \"last_update_at\": \"2026-04-09T10:12:26.758831+00:00\",\n    \"staleness_threshold_hours\": 24,\n    \"freshness_grade\": \"EXPIRED\",\n    \"age_hours\": 352.21,\n    \"signals_since_last_update\": 0,\n    \"next_update_due\": \"2026-04-10T10:12:26.758831+00:00\"\n  },\n  \"snapshot\": {\n    \"snapshot_id\": \"20260409T101226Z\",\n    \"snapshot_version\": 1,\n    \"created_at\": \"2026-04-09T10:12:26.758831+00:00\",\n    \"parent_snapshot_id\": null,\n    \"n_resolved_total\": 16,\n    \"n_new_resolved\": 16,\n    \"n_unresolved_remaining\": 0\n  },\n  \"resolution_delta\": {\n    \"cycle_start\": \"2026-04-09T10:12:26.758831+00:00\",\n    \"cycle_end\": \"2026-04-09T10:12:26.758831+00:00\",\n    \"n_attempted\": 16,\n    \"n_resolved\": 16,\n    \"n_failed\": 0,\n    \"n_skipped\": 0,\n    \"resolution_rate\": 1.0,\n    \"accuracy_this_cycle\": {\n      \"point\": 0.75,\n      \"n\": 16\n    },\n    \"price_data_source\": \"csv_fallback\"\n  },\n  \"rolling_windows\": [\n    {\n      \"window_id\": \"7d\",\n      \"window_days\": 7,\n      \"start_date\": \"2026-04-02T10:12:26.758831+00:00\",\n      \"end_date\": \"2026-04-09T10:12:26.758831+00:00\",\n      \"n_signals\": 0,\n      \"n_resolved\": 0,\n      \"resolution_rate\": 0.0,\n      \"accuracy\": {\n        \"point\": 0.0,\n        \"lower\": 0.0,\n        \"upper\": 0.0,\n        \"n\": 0\n      },\n      \"brier_score\": 0.25,\n      \"reliability\": 0.0,\n      \"resolution\": 0.0,\n      \"calibration_slope\": 0.0,\n      \"per_symbol\": {}\n    },\n    {\n      \"window_id\": \"14d\",\n      \"window_days\": 14,\n      \"start_date\": \"2026-03-26T10:12:26.758831+00:00\",\n      \"end_date\": \"2026-04-09T10:12:26.758831+00:00\",\n      \"n_signals\": 0,\n      \"n_resolved\": 0,\n      \"resolution_r",
+      "stderr_snippet": "Evolution report written to /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/lifecycle_report.json\n"
+    },
+    {
+      "stage": "proof",
+      "description": "Lifecycle evolution produces negative n_new_resolved (-3424)",
+      "command": "python3 /tmp/pf-onboarding-run2/pf-lifecycle-pipeline/proof_pipeline.py /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/signals.json --price-csv /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/prices.csv --producer-id post-fiat-signals --baseline /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/proof_surface.json --evolution /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/lifecycle_report.json --json",
+      "exit_code": 0,
+      "success": true,
+      "elapsed_ms": 1147,
+      "stdout_snippet": "{\n  \"meta\": {\n    \"producer_id\": \"post-fiat-signals\",\n    \"wallet\": \"\",\n    \"generated_at\": \"2026-04-09T10:12:26.758831+00:00\",\n    \"protocol_version\": \"1.0.0\",\n    \"signal_schema_version\": \"1.0.0\",\n    \"resolution_protocol_version\": \"1.0.0\",\n    \"proof_surface_version\": \"1.0.0\",\n    \"lifecycle_version\": \"1.0.0\"\n  },\n  \"freshness\": {\n    \"last_resolved_at\": \"2026-03-25T18:00:00Z\",\n    \"last_update_at\": \"2026-04-09T10:12:26.758831+00:00\",\n    \"staleness_threshold_hours\": 24,\n    \"freshness_grade\": \"EXPIRED\",\n    \"age_hours\": 352.21,\n    \"signals_since_last_update\": 0,\n    \"next_update_due\": \"2026-04-10T10:12:26.758831+00:00\"\n  },\n  \"snapshot\": {\n    \"snapshot_id\": \"20260409T101226Z\",\n    \"snapshot_version\": 1,\n    \"created_at\": \"2026-04-09T10:12:26.758831+00:00\",\n    \"parent_snapshot_id\": null,\n    \"n_resolved_total\": 16,\n    \"n_new_resolved\": 16,\n    \"n_unresolved_remaining\": 0\n  },\n  \"resolution_delta\": {\n    \"cycle_start\": \"2026-04-09T10:12:26.758831+00:00\",\n    \"cycle_end\": \"2026-04-09T10:12:26.758831+00:00\",\n    \"n_attempted\": 16,\n    \"n_resolved\": 16,\n    \"n_failed\": 0,\n    \"n_skipped\": 0,\n    \"resolution_rate\": 1.0,\n    \"accuracy_this_cycle\": {\n      \"point\": 0.75,\n      \"n\": 16\n    },\n    \"price_data_source\": \"csv_fallback\"\n  },\n  \"rolling_windows\": [\n    {\n      \"window_id\": \"7d\",\n      \"window_days\": 7,\n      \"start_date\": \"2026-04-02T10:12:26.758831+00:00\",\n      \"end_date\": \"2026-04-09T10:12:26.758831+00:00\",\n      \"n_signals\": 0,\n      \"n_resolved\": 0,\n      \"resolution_rate\": 0.0,\n      \"accuracy\": {\n        \"point\": 0.0,\n        \"lower\": 0.0,\n        \"upper\": 0.0,\n        \"n\": 0\n      },\n      \"brier_score\": 0.25,\n      \"reliability\": 0.0,\n      \"resolution\": 0.0,\n      \"calibration_slope\": 0.0,\n      \"per_symbol\": {}\n    },\n    {\n      \"window_id\": \"14d\",\n      \"window_days\": 14,\n      \"start_date\": \"2026-03-26T10:12:26.758831+00:00\",\n      \"end_date\": \"2026-04-09T10:12:26.758831+00:00\",\n      \"n_signals\": 0,\n      \"n_resolved\": 0,\n      \"resolution_r",
+      "stderr_snippet": "Evolution report written to /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/lifecycle_report.json\n"
+    },
+    {
+      "stage": "conformance",
+      "description": "Full-stack conformance check",
+      "command": "python3 /tmp/pf-onboarding-run2/pf-conformance-testkit/conformance_testkit.py /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/ --json",
+      "exit_code": 1,
+      "success": false,
+      "elapsed_ms": 78,
+      "stdout_snippet": "{\n  \"meta\": {\n    \"testkit_version\": \"1.0.0\",\n    \"protocol_version\": \"1.0.0\",\n    \"generated_at\": \"2026-04-09T10:12:26.950Z\",\n    \"started_at\": \"2026-04-09T10:12:26.949Z\",\n    \"artifact_source\": \"local_directory\",\n    \"artifact_path\": \"/tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run\"\n  },\n  \"readiness_grade\": {\n    \"grade\": \"B\",\n    \"composite_score\": 0.874,\n    \"n_pass\": 7,\n    \"n_fail\": 1,\n    \"n_warn\": 0,\n    \"n_skip\": 1,\n    \"grade_thresholds\": {\n      \"A\": 0.9,\n      \"B\": 0.75,\n      \"C\": 0.55,\n      \"D\": 0.35,\n      \"F\": 0.0\n    },\n    \"protocol_weights\": {\n      \"signal_schema\": 0.2,\n      \"routing_protocol\": 0.1,\n      \"resolution_protocol\": 0.15,\n      \"aggregation_protocol\": 0.08,\n      \"proof_protocol\": 0.15,\n      \"lifecycle_pipeline\": 0.07,\n      \"consumer_audit\": 0.1,\n      \"discovery_protocol\": 0.07,\n      \"consumer_quickstart\": 0.08\n    },\n    \"per_protocol_scores\": {\n      \"signal_schema\": {\n        \"status\": \"PASS\",\n        \"score\": 1.0,\n        \"weight\": 0.2\n      },\n      \"routing_protocol\": {\n        \"status\": \"PASS\",\n        \"score\": 1.0,\n        \"weight\": 0.1\n      },\n      \"resolution_protocol\": {\n        \"status\": \"PASS\",\n        \"score\": 1.0,\n        \"weight\": 0.15\n      },\n      \"aggregation_protocol\": {\n        \"status\": \"PASS\",\n        \"score\": 1.0,\n        \"weight\": 0.08\n      },\n      \"proof_protocol\": {\n        \"status\": \"PASS\",\n        \"score\": 1.0,\n        \"weight\": 0.15\n      },\n      \"lifecycle_pipeline\": {\n        \"status\": \"FAIL\",\n        \"score\": 0.0,\n        \"weight\": 0.07\n      },\n      \"consumer_audit\": {\n        \"status\": \"PASS\",\n        \"score\": 1.0,\n        \"weight\": 0.1\n      },\n      \"discovery_protocol\": {\n        \"status\": \"PASS\",\n        \"score\": 1.0,\n        \"weight\": 0.07\n      },\n      \"consumer_quickstart\": {\n        \"status\": \"SKIP\",\n        \"score\": 0.3,\n        \"weight\": 0.08\n      }\n    }\n  },\n  \"protocol_results\": {\n    \"signal_schema\": {\n      \"display_name\": \"pf-signal-schema\",\n      \"status\": ",
+      "stderr_snippet": ""
+    },
+    {
+      "stage": "quickstart",
+      "description": "End-to-end quickstart pipeline",
+      "command": "python3 /tmp/pf-onboarding-run2/pf-consumer-quickstart/quickstart.py --producer post-fiat-signals --registry /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/registry.json --signals /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/signals.json --proof /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/proof_surface.json --prices /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/prices.csv --routing-config /tmp/pf-onboarding-run2/pf-consumer-quickstart/example_run/routing_policy.json --regime SYSTEMIC --duration 19",
+      "exit_code": 0,
+      "success": true,
+      "elapsed_ms": 49,
+      "stdout_snippet": "\n============================================================\n  Consumer Verdict: post-fiat-signals\n============================================================\n  Trust Score:   0.65\n  Trust Grade:   C\n  Verdict:       TRUST_WITH_CAUTION\n============================================================\n\n  Pipeline Stages:\n  Stage                        Status   Time\n  --------------------------------------------------\n  [+] discovery                 PASS     0ms\n  [+] signal_fetch              PASS     0ms\n  [+] schema_validation         PASS     0ms\n  [+] routing_audit             PASS     0ms\n  [+] resolution_verification   PASS     0ms\n  [!] proof_verification        WARN     0ms\n  [!] full_audit                WARN     0ms\n\n  Trust Components:\n  schema_compliance         [####################] 1.00 (w=0.15)\n  freshness                 [##..................] 0.10 (w=0.15)\n  reputation                [###########.........] 0.59 (w=0.20)\n  drift_stability           [##############......] 0.70 (w=0.15)\n  routing_discipline        [####################] 1.00 (w=0.10)\n  discovery_health          [####################] 1.00 (w=0.10)\n  signal_volume             [########............] 0.40 (w=0.15)\n\n  Findings (4):\n  [i] [schema_validation] All signals at STANDARD or higher conformance\n  [i] [routing_audit] 4 signals have action mismatch between producer and routing audit\n  [i] [resolution_verification] Small sample (16 resolved) \u2014 high variance in estimates\n  [!] [proof_verification] Proof surface is EXPIRED (256.2h old)\n\n  Limitations (2):\n  - SMALL_SAMPLE: Only 16 resolved signals. Accuracy and reputation estimates have high variance.\n  - STALE_PROOF: Proof surface is EXPIRED. Recent performance may differ.\n\n  Generated: 2026-04-09T10:12:27.002161+00:00\n  Content hash: ac6adc32487863ab\n\n",
+      "stderr_snippet": ""
+    }
+  ],
+  "conformance_statuses": {
+    "signal_schema": "PASS",
+    "routing_protocol": "PASS",
+    "resolution_protocol": "PASS",
+    "aggregation_protocol": "PASS",
+    "proof_protocol": "PASS",
+    "lifecycle_pipeline": "FAIL",
+    "consumer_audit": "PASS",
+    "discovery_protocol": "PASS",
+    "consumer_quickstart": "SKIP"
+  }
+}

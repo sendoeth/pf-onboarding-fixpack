@@ -1,0 +1,322 @@
+{
+  "producers": {
+    "alpha-signals": {
+      "producer_id": "alpha-signals",
+      "display_name": "Alpha Signals",
+      "description": "Crypto signal producer with regime detection and weak symbol policy. BTC/ETH/SOL/LINK coverage. Forward-tested with proof surface.",
+      "endpoint_url": "https://api.alpha-signals.example.com",
+      "repository_url": "https://github.com/example/alpha-signals",
+      "capabilities": [
+        "crypto_signals",
+        "regime_detection",
+        "routing_policy",
+        "weak_symbol_policy",
+        "proof_surface",
+        "forward_testing",
+        "multi_symbol"
+      ],
+      "symbol_coverage": {
+        "symbols": [
+          "BTC",
+          "ETH",
+          "SOL",
+          "LINK"
+        ],
+        "symbol_count": 4,
+        "total_signals_emitted": 3804,
+        "total_signals_resolved": 3440
+      },
+      "reputation_summary": {
+        "score": 0.6688,
+        "grade": "B",
+        "accuracy": 0.588,
+        "calibration": 0.87,
+        "n_resolved": 3440,
+        "last_resolved_at": "2026-03-29T19:45:00+00:00"
+      },
+      "proof_summary": {
+        "proof_surface_url": "https://raw.githubusercontent.com/example/alpha-signals/main/proof_surface.json",
+        "freshness_grade": "LIVE",
+        "drift_status": "STABLE",
+        "last_update_at": "2026-03-29T20:00:00+00:00"
+      },
+      "supported_protocols": {
+        "signal_schema": "1.0.0",
+        "resolution_protocol": "1.0.0",
+        "routing_protocol": "1.0.0",
+        "aggregation_protocol": "1.0.0",
+        "proof_protocol": "1.0.0",
+        "lifecycle_pipeline": "1.0.0",
+        "consumer_audit": "1.0.0",
+        "discovery_protocol": "1.0.0"
+      },
+      "liveness": {
+        "heartbeat_interval_seconds": 900,
+        "liveness_grade": "ALIVE",
+        "last_heartbeat": "2026-04-09T10:09:01.587033+00:00",
+        "consecutive_misses": 0
+      },
+      "registration": {
+        "registered_at": "2026-03-15T12:00:00+00:00",
+        "registrar": "self_attestation",
+        "registration_version": 1
+      },
+      "trust_snapshot": {
+        "trust_score": 0.9305,
+        "trust_grade": "A",
+        "trust_verdict": "TRUST",
+        "audited_at": "2026-03-29T20:15:00+00:00",
+        "audit_policy": "moderate"
+      }
+    },
+    "beta-analytics": {
+      "producer_id": "beta-analytics",
+      "display_name": "Beta Analytics",
+      "description": "Mid-tier equity signal producer. Covers major tech stocks with moderate accuracy. No routing policy.",
+      "endpoint_url": "https://api.beta-analytics.example.com",
+      "repository_url": "https://github.com/example/beta-analytics",
+      "capabilities": [
+        "equity_signals",
+        "proof_surface",
+        "multi_symbol"
+      ],
+      "symbol_coverage": {
+        "symbols": [
+          "NVDA",
+          "AMD",
+          "AVGO",
+          "MRVL",
+          "TSM"
+        ],
+        "symbol_count": 5,
+        "total_signals_emitted": 800,
+        "total_signals_resolved": 650
+      },
+      "reputation_summary": {
+        "score": 0.52,
+        "grade": "C",
+        "accuracy": 0.535,
+        "calibration": 0.62,
+        "n_resolved": 650,
+        "last_resolved_at": "2026-03-29T14:30:00+00:00"
+      },
+      "proof_summary": {
+        "proof_surface_url": "https://raw.githubusercontent.com/example/beta-analytics/main/proof_surface.json",
+        "freshness_grade": "RECENT",
+        "drift_status": "WATCH",
+        "last_update_at": "2026-03-28T18:00:00+00:00"
+      },
+      "supported_protocols": {
+        "signal_schema": "1.0.0",
+        "resolution_protocol": "1.0.0",
+        "proof_protocol": "1.0.0"
+      },
+      "liveness": {
+        "heartbeat_interval_seconds": 3600,
+        "liveness_grade": "ALIVE",
+        "last_heartbeat": "2026-04-09T10:09:01.587080+00:00",
+        "consecutive_misses": 0
+      },
+      "registration": {
+        "registered_at": "2026-03-20T09:00:00+00:00",
+        "registrar": "self_attestation",
+        "registration_version": 1
+      },
+      "trust_snapshot": {
+        "trust_score": 0.61,
+        "trust_grade": "C",
+        "trust_verdict": "TRUST_WITH_CAUTION",
+        "audited_at": "2026-03-28T12:00:00+00:00",
+        "audit_policy": "moderate"
+      }
+    },
+    "delta-fx": {
+      "producer_id": "delta-fx",
+      "display_name": "Delta FX",
+      "description": "Forex signal producer. Single symbol (EURUSD). Cold start phase with limited track record.",
+      "endpoint_url": "https://api.delta-fx.example.com",
+      "repository_url": null,
+      "capabilities": [
+        "forex_signals",
+        "single_symbol"
+      ],
+      "symbol_coverage": {
+        "symbols": [
+          "EURUSD"
+        ],
+        "symbol_count": 1,
+        "total_signals_emitted": 45,
+        "total_signals_resolved": 30
+      },
+      "reputation_summary": {
+        "score": 0.58,
+        "grade": "C",
+        "accuracy": 0.6,
+        "calibration": null,
+        "n_resolved": 30,
+        "last_resolved_at": "2026-03-29T16:00:00+00:00"
+      },
+      "proof_summary": {
+        "freshness_grade": "LIVE",
+        "drift_status": "STABLE",
+        "last_update_at": "2026-03-29T16:30:00+00:00"
+      },
+      "supported_protocols": {
+        "signal_schema": "1.0.0"
+      },
+      "liveness": {
+        "heartbeat_interval_seconds": 600,
+        "liveness_grade": "ALIVE",
+        "last_heartbeat": "2026-04-09T10:09:01.587122+00:00",
+        "consecutive_misses": 0
+      },
+      "registration": {
+        "registered_at": "2026-03-28T10:00:00+00:00",
+        "registrar": "consumer_nominated",
+        "registration_version": 1
+      },
+      "trust_snapshot": {
+        "trust_score": null,
+        "trust_grade": "C",
+        "trust_verdict": "INSUFFICIENT_EVIDENCE",
+        "audited_at": "2026-03-29T12:00:00+00:00",
+        "audit_policy": "moderate"
+      }
+    },
+    "epsilon-macro": {
+      "producer_id": "epsilon-macro",
+      "display_name": "Epsilon Macro",
+      "description": "Top-tier macro producer covering both crypto and equity. Full protocol stack. High accuracy with comprehensive routing policy and forward testing.",
+      "endpoint_url": "https://api.epsilon-macro.example.com",
+      "repository_url": "https://github.com/example/epsilon-macro",
+      "capabilities": [
+        "crypto_signals",
+        "equity_signals",
+        "regime_detection",
+        "routing_policy",
+        "weak_symbol_policy",
+        "proof_surface",
+        "forward_testing",
+        "multi_symbol"
+      ],
+      "symbol_coverage": {
+        "symbols": [
+          "BTC",
+          "ETH",
+          "SOL",
+          "LINK",
+          "NVDA",
+          "AMD",
+          "AVGO"
+        ],
+        "symbol_count": 7,
+        "total_signals_emitted": 8500,
+        "total_signals_resolved": 7200
+      },
+      "reputation_summary": {
+        "score": 0.82,
+        "grade": "A",
+        "accuracy": 0.625,
+        "calibration": 0.91,
+        "n_resolved": 7200,
+        "last_resolved_at": "2026-03-29T20:30:00+00:00"
+      },
+      "proof_summary": {
+        "proof_surface_url": "https://raw.githubusercontent.com/example/epsilon-macro/main/proof_surface.json",
+        "freshness_grade": "LIVE",
+        "drift_status": "STABLE",
+        "last_update_at": "2026-03-29T20:45:00+00:00"
+      },
+      "supported_protocols": {
+        "signal_schema": "1.0.0",
+        "resolution_protocol": "1.0.0",
+        "routing_protocol": "1.0.0",
+        "aggregation_protocol": "1.0.0",
+        "proof_protocol": "1.0.0",
+        "lifecycle_pipeline": "1.0.0",
+        "consumer_audit": "1.0.0",
+        "discovery_protocol": "1.0.0"
+      },
+      "liveness": {
+        "heartbeat_interval_seconds": 900,
+        "liveness_grade": "ALIVE",
+        "last_heartbeat": "2026-04-09T10:09:01.587156+00:00",
+        "consecutive_misses": 0
+      },
+      "registration": {
+        "registered_at": "2026-03-01T08:00:00+00:00",
+        "registrar": "registry_verified",
+        "registration_version": 3
+      },
+      "trust_snapshot": {
+        "trust_score": 0.95,
+        "trust_grade": "A",
+        "trust_verdict": "TRUST",
+        "audited_at": "2026-03-29T21:00:00+00:00",
+        "audit_policy": "moderate"
+      }
+    },
+    "gamma-quant": {
+      "producer_id": "gamma-quant",
+      "display_name": "Gamma Quant",
+      "description": "Degraded crypto producer showing sustained accuracy decline. CUSUM drift detected. Serves as a negative example for consumer audit.",
+      "endpoint_url": null,
+      "repository_url": "https://github.com/example/gamma-quant",
+      "capabilities": [
+        "crypto_signals",
+        "proof_surface",
+        "multi_symbol"
+      ],
+      "symbol_coverage": {
+        "symbols": [
+          "BTC",
+          "ETH"
+        ],
+        "symbol_count": 2,
+        "total_signals_emitted": 1200,
+        "total_signals_resolved": 1050
+      },
+      "reputation_summary": {
+        "score": 0.32,
+        "grade": "F",
+        "accuracy": 0.41,
+        "calibration": 0.28,
+        "n_resolved": 1050,
+        "last_resolved_at": "2026-03-27T08:00:00+00:00"
+      },
+      "proof_summary": {
+        "proof_surface_url": "https://raw.githubusercontent.com/example/gamma-quant/main/proof_surface.json",
+        "freshness_grade": "STALE",
+        "drift_status": "DEGRADED",
+        "last_update_at": "2026-03-25T12:00:00+00:00"
+      },
+      "supported_protocols": {
+        "signal_schema": "1.0.0",
+        "resolution_protocol": "1.0.0",
+        "proof_protocol": "1.0.0"
+      },
+      "liveness": {
+        "heartbeat_interval_seconds": 1800,
+        "liveness_grade": "ALIVE",
+        "last_heartbeat": "2026-04-09T10:09:01.587185+00:00",
+        "consecutive_misses": 0
+      },
+      "registration": {
+        "registered_at": "2026-03-10T06:00:00+00:00",
+        "registrar": "self_attestation",
+        "registration_version": 1
+      },
+      "trust_snapshot": {
+        "trust_score": 0.38,
+        "trust_grade": "D",
+        "trust_verdict": "DO_NOT_TRUST",
+        "audited_at": "2026-03-28T10:00:00+00:00",
+        "audit_policy": "moderate"
+      }
+    }
+  },
+  "meta": {
+    "created_at": "2026-04-09T10:09:01.586777+00:00",
+    "version": "1.0.0"
+  }
+}

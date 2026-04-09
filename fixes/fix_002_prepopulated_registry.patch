@@ -1,0 +1,31 @@
+--- a/pf-discovery-protocol/README.md
++++ b/pf-discovery-protocol/README.md
+@@ Quick Start section
+
+ ### Start the registry server
+
++#### Option A: Pre-populated (recommended for first-time setup)
++
++```bash
++# Start with all 5 example producers already registered
++python3 registry_server.py --port 8090 --data example_discovery/example_registry.json
++```
++
++#### Option B: Empty registry + manual registration
++
+ ```bash
+ python3 registry_server.py --port 8090 --data registry.json
+ ```
+
++If starting with an empty registry, you must register producers before
++discovery queries return results:
++
++```bash
++# Register all example producers in one command
++for f in example_discovery/producer_*.json; do
++    python3 register_producer.py --config "$f" --registry http://localhost:8090
++done
++```
+
+FIX: Add example_discovery/example_registry.json with all 5 producers
+pre-registered so that discovery works immediately after server start.

@@ -1,0 +1,42 @@
+============================================================
+  Post Fiat Clean-Room Onboarding Runner
+============================================================
+  Started:    2026-04-09T10:12:21.176058+00:00
+  Work dir:   /tmp/pf-onboarding-run2
+  Apply fixes: True
+
+[1/8] Cloning protocol repos...
+      10/10 repos cloned
+      Applying fixes...
+[2/8] Running discovery...
+      Registered: 5 producers
+      Discovered: ['epsilon-macro', 'alpha-signals']
+[3/8] Fetching and validating signals...
+      Validated: True
+[4/8] Replaying resolution...
+      Resolved: True
+[5/8] Running consumer audit...
+      Audited: True
+[6/8] Verifying proof + lifecycle...
+      Proof: True, Lifecycle: True
+[7/8] Running conformance testkit...
+      Grade: B (score: 0.874)
+      [+] signal_schema: PASS
+      [+] routing_protocol: PASS
+      [+] resolution_protocol: PASS
+      [+] aggregation_protocol: PASS
+      [+] proof_protocol: PASS
+      [-] lifecycle_pipeline: FAIL
+      [+] consumer_audit: PASS
+      [+] discovery_protocol: PASS
+      [~] consumer_quickstart: SKIP
+[8/8] Running quickstart pipeline...
+      Verdict: TRUST_WITH_CAUTION (grade C, score 0.65)
+
+============================================================
+  Completed in 5.8s
+  Friction points found: 1
+  Total steps recorded: 16
+============================================================
+
+Report written to /home/postfiat/pf-onboarding-fixpack/logs/run2_after_fixes.json

@@ -1,0 +1,15 @@
+--- a/pf-signal-schema/validate_signal.py
++++ b/pf-signal-schema/validate_signal.py
+@@ -490,7 +490,11 @@
+         with open(path) as f:
+             data = json.load(f)
+
+-        if "signals" in data:
++        if isinstance(data, list):
++            # Bare JSON array — wrap as batch for validation
++            return self.validate_batch({"signals": data}, source=filename,
++                                       target_level=target_level)
++        elif "signals" in data:
+             # Batch mode
+             return self.validate_batch(data, source=filename,
+                                        target_level=target_level)

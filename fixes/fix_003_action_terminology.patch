@@ -1,0 +1,31 @@
+--- a/pf-signal-schema/README.md  (or equivalent doc surface)
++++ b/pf-signal-schema/README.md
+
+FRICTION: The signal schema uses action values ['EXECUTE', 'WITHHOLD', 'INVERT']
+while the routing protocol outputs use 'EMIT' / 'WITHHOLD' terminology.
+A first-time integrator reading routing docs will naturally assume 'EMIT' is
+a valid signal action and get a validation error.
+
+Additionally, direction must be lowercase ('bullish', 'bearish') but this
+is not immediately obvious from the schema definition or README examples.
+
+FIX: Add a terminology mapping table to the signal schema README:
+
++## Terminology Mapping
++
++The protocol stack uses specific terms at different layers. If you are coming
++from routing or aggregation docs, this table maps the terms:
++
++| Signal Schema (validate_signal.py) | Routing Protocol (preflight_filter.py) | Meaning |
++|-------------------------------------|---------------------------------------|---------|
++| `action: "EXECUTE"` | routing decision: `EMIT` | Signal should be sent |
++| `action: "WITHHOLD"` | routing decision: `WITHHOLD` | Signal should be suppressed |
++| `action: "INVERT"` | routing decision: `INVERT` | Direction should be flipped |
++
++### Case Sensitivity
++
++| Field | Valid Values | Common Mistake |
++|-------|-------------|----------------|
++| `direction` | `"bullish"`, `"bearish"` (lowercase) | `"BULLISH"`, `"BEARISH"` (rejected) |
++| `action` | `"EXECUTE"`, `"WITHHOLD"`, `"INVERT"` (uppercase) | `"EMIT"` (rejected) |
++| `symbol` | `"BTC"`, `"ETH"`, etc. (uppercase) | `"btc"` (rejected) |
